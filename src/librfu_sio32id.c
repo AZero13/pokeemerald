@@ -61,7 +61,7 @@ void Sio32IDInit(void)
     REG_IME = 0;
     REG_IE &= ~((INTR_FLAG_TIMER0 << gSTWIStatus->timerSelect) | INTR_FLAG_SERIAL);
     REG_IME = 1;
-    REG_RCNT = 0;
+    REG_RCNT = R_SIO_MASTER_MODE;
     REG_SIOCNT = SIO_32BIT_MODE;
     REG_SIOCNT |= SIO_INTR_ENABLE | SIO_ENABLE;
     CpuFill32(0, &gRfuSIO32Id, sizeof(struct RfuSIO32Id));

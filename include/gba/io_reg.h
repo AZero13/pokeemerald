@@ -695,6 +695,21 @@
 #define SIO_MULTI_DI_SHIFT 3
 #define SIO_MULTI_DI_MASK  0x1
 
+// general-purpose I/O
+#define R_SIO_MASTER_MODE  0x0000 // Serial communication mode (SIOCNT selects the mode)
+#define R_DIRECT_MODE      0x8000 // General-purpose I/O mode
+#define R_JOY_MODE         0xC000 // JOY Bus communication mode
+
+#define R_SC               0x0001 // Terminal data
+#define R_SD               0x0002
+#define R_SI               0x0004
+#define R_SO               0x0008
+#define R_SC_OUT           0x0010 // Terminal direction (set: output, clear: input)
+#define R_SD_OUT           0x0020
+#define R_SI_OUT           0x0040
+#define R_SO_OUT           0x0080
+#define R_IF_ENABLE        0x0100 // Interrupt request enable
+
 // keys
 #define A_BUTTON        0x0001
 #define B_BUTTON        0x0002

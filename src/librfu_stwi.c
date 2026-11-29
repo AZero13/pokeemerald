@@ -40,7 +40,7 @@ void STWI_init_all(struct RfuIntrStruct *interruptStruct, IntrFunc *interrupt, b
     gSTWIStatus->error = 0;
     gSTWIStatus->recoveryCount = 0;
     gSTWIStatus->sending = 0;
-    REG_RCNT = 0x100; // TODO: mystery bit?
+    REG_RCNT = R_SIO_MASTER_MODE | R_IF_ENABLE;
     REG_SIOCNT = SIO_INTR_ENABLE | SIO_32BIT_MODE | SIO_115200_BPS;
     STWI_init_Callback_M();
     STWI_init_Callback_S();
@@ -59,17 +59,18 @@ void AgbRFU_SoftReset(void)
     vu16 *timerL;
     vu16 *timerH;
 
-    REG_RCNT = 0x8000;
-    REG_RCNT = 0x80A0; // all these bits are undocumented
+    // Reset the adapter by driving SD high for 0x12 ticks of the 1024-cycle timer.
+    REG_RCNT = R_DIRECT_MODE;
+    REG_RCNT = R_DIRECT_MODE | R_SO_OUT | R_SD_OUT;
     timerL = &REG_TMCNT_L(gSTWIStatus->timerSelect);
     timerH = &REG_TMCNT_H(gSTWIStatus->timerSelect);
     *timerH = 0;
     *timerL = 0;
     *timerH = TIMER_ENABLE | TIMER_1024CLK;
     while (*timerL <= 0x11)
-        REG_RCNT = 0x80A2;
-    *timerH = 3;
-    REG_RCNT = 0x80A0;
+        REG_RCNT = R_DIRECT_MODE | R_SO_OUT | R_SD_OUT | R_SD;
+    *timerH = TIMER_1024CLK;
+    REG_RCNT = R_DIRECT_MODE | R_SO_OUT | R_SD_OUT;
     REG_SIOCNT = SIO_INTR_ENABLE | SIO_32BIT_MODE | SIO_115200_BPS;
     gSTWIStatus->state = M_TxREQ;
     gSTWIStatus->reqLength = 0;
