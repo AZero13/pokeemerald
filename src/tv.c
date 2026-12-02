@@ -1107,7 +1107,7 @@ void TryPutPokemonTodayOnAir(void)
     u8 i;
     u16 ballsUsed;
     TVShow *show;
-    u32 language2;
+    int language2;
     u16 itemLastUsed;
 
     ballsUsed = 0;
@@ -1118,48 +1118,47 @@ void TryPutPokemonTodayOnAir(void)
     if (gBattleResults.caughtMonSpecies == SPECIES_NONE)
     {
         TryPutPokemonTodayFailedOnTheAir();
+        return;
     }
-    else
-    {
-        InitWorldOfMastersShowAttempt();
-        if (!rbernoulli(1, 1) && StringCompare(gSpeciesNames[gBattleResults.caughtMonSpecies], gBattleResults.caughtMonNick))
-        {
-            sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
-            if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_POKEMON_TODAY_CAUGHT, FALSE) != TRUE)
-            {
-                for (i = 0; i < POKEBALL_COUNT - 1; i++)
-                    ballsUsed += gBattleResults.catchAttempts[i];
 
-                if (ballsUsed != 0 || gBattleResults.usedMasterBall)
+    InitWorldOfMastersShowAttempt();
+    if (!rbernoulli(1, 1) && StringCompare(gSpeciesNames[gBattleResults.caughtMonSpecies], gBattleResults.caughtMonNick))
+    {
+        sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
+        if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_POKEMON_TODAY_CAUGHT, FALSE) != TRUE)
+        {
+            for (i = 0; i < POKEBALL_COUNT - 1; i++)
+                ballsUsed += gBattleResults.catchAttempts[i];
+
+            if (ballsUsed != 0 || gBattleResults.usedMasterBall)
+            {
+                ballsUsed = 0;
+                show = &gSaveBlock1Ptr->tvShows[sCurTVShowSlot];
+                show->pokemonToday.kind = TVSHOW_POKEMON_TODAY_CAUGHT;
+                show->pokemonToday.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
+                if (gBattleResults.usedMasterBall)
                 {
-                    ballsUsed = 0;
-                    show = &gSaveBlock1Ptr->tvShows[sCurTVShowSlot];
-                    show->pokemonToday.kind = TVSHOW_POKEMON_TODAY_CAUGHT;
-                    show->pokemonToday.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
-                    if (gBattleResults.usedMasterBall)
-                    {
-                        ballsUsed = 1;
-                        itemLastUsed = ITEM_MASTER_BALL;
-                    }
-                    else
-                    {
-                        for (i = 0; i < POKEBALL_COUNT - 1; i++)
-                            ballsUsed += gBattleResults.catchAttempts[i];
-                        if (ballsUsed > 255)
-                            ballsUsed = 255;
-                        itemLastUsed = gLastUsedItem;
-                    }
-                    show->pokemonToday.nBallsUsed = ballsUsed;
-                    show->pokemonToday.ball = itemLastUsed;
-                    StringCopy(show->pokemonToday.playerName, gSaveBlock2Ptr->playerName);
-                    StringCopy(show->pokemonToday.nickname, gBattleResults.caughtMonNick);
-                    language2 = GetNicknameLanguage(show->pokemonToday.nickname);
-                    StripExtCtrlCodes(show->pokemonToday.nickname);
-                    show->pokemonToday.species = gBattleResults.caughtMonSpecies;
-                    StorePlayerIdInRecordMixShow(show);
-                    show->pokemonToday.language = gGameLanguage;
-                    show->pokemonToday.language2 = language2;
+                    ballsUsed = 1;
+                    itemLastUsed = ITEM_MASTER_BALL;
                 }
+                else
+                {
+                    for (i = 0; i < POKEBALL_COUNT - 1; i++)
+                        ballsUsed += gBattleResults.catchAttempts[i];
+                    if (ballsUsed > 255)
+                        ballsUsed = 255;
+                    itemLastUsed = gLastUsedItem;
+                }
+                show->pokemonToday.nBallsUsed = ballsUsed;
+                show->pokemonToday.ball = itemLastUsed;
+                StringCopy(show->pokemonToday.playerName, gSaveBlock2Ptr->playerName);
+                StringCopy(show->pokemonToday.nickname, gBattleResults.caughtMonNick);
+                language2 = GetNicknameLanguage(show->pokemonToday.nickname);
+                StripExtCtrlCodes(show->pokemonToday.nickname);
+                show->pokemonToday.species = gBattleResults.caughtMonSpecies;
+                StorePlayerIdInRecordMixShow(show);
+                show->pokemonToday.language = gGameLanguage;
+                show->pokemonToday.language2 = language2;
             }
         }
     }
