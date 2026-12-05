@@ -1527,7 +1527,10 @@ const u16 gBerryCrush_Crusher_Pal[] = INCGFX_U16("graphics/berry_crush/crusher.p
 const u32 gBerryCrush_Crusher_Gfx[] = INCGFX_U32("graphics/berry_crush/crusher.png", ".4bpp.lz");
 const u32 gBerryCrush_TextWindows_Tilemap[] = INCGFX_U32("graphics/berry_crush/text_windows.bin", ".lz");
 
-// random garbage at the end.
+// Unused space after the last graphics data, up to the end of the 16 MB ROM.
+// Nothing references it. Game Freak's build pads the ROM with 0xFF, so the
+// zero fill and these few stray bytes come from a later step in producing
+// the final ROM image.
 static const u8 sEmpty3[0x54BAC] = {0};
 static const u8 sUnused1[]       = {0x0D, 0x00, 0x58, 0x02};
 static const u8 sEmpty4[0x1145]  = {0};
