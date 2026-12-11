@@ -26,7 +26,9 @@
 #define FRONTIER_MODE_LINK_MULTIS  3
 #define FRONTIER_MODE_COUNT        4
 
-// Challenge Statuses
+// Status persisted by facility scripts across saves and map transitions.
+// Reloading a save marked SAVING takes the interrupted-challenge path.
+// PAUSED means the player suspended the challenge and can resume it.
 #define CHALLENGE_STATUS_SAVING   1
 #define CHALLENGE_STATUS_PAUSED   2
 #define CHALLENGE_STATUS_WON      3

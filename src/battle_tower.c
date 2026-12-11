@@ -903,6 +903,8 @@ void CallBattleTowerFunc(void)
     sBattleTowerFuncs[gSpecialVar_0x8004]();
 }
 
+// Reset the seven-battle set and its opponent history. Carry the cumulative streak into
+// the set only if the active bit is set for this battle format and level mode.
 static void InitTowerChallenge(void)
 {
     u32 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
@@ -3244,6 +3246,8 @@ u8 SetFacilityPtrsGetLevel(void)
     }
 }
 
+// Ordinary Frontier Open Level follows the highest level in the current player party,
+// with a floor of 60. Factory constructs its rentals and opponents at fixed levels.
 u8 GetFrontierEnemyMonLevel(u8 lvlMode)
 {
     u8 level;

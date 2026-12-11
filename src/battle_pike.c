@@ -1021,6 +1021,7 @@ static u8 GetNextRoomType(void)
     u8 *roomCandidates;
     u8 id;
 
+    // When Lucy is due, every door leads to her. The chosen door still affects healing.
     if (gSaveBlock2Ptr->frontier.pikeHintedRoomType == PIKE_ROOM_BRAIN)
         return gSaveBlock2Ptr->frontier.pikeHintedRoomType;
 
@@ -1498,6 +1499,7 @@ static bool8 AtLeastTwoAliveMons(void)
         return TRUE;
 }
 
+// The junction checks one room ahead. The battle room checks the updated streak after entry.
 static u8 GetPikeQueenFightType(u8 nextRoom)
 {
     u8 numPikeSymbols;

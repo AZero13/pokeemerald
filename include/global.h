@@ -375,6 +375,8 @@ struct BattleDomeTrainer
 #define DOME_TOURNAMENT_TRAINERS_COUNT 16
 #define BATTLE_TOWER_RECORD_COUNT 5
 
+// Persistent facility state in SaveBlock2. The map scripts select a facility and battle mode
+// through VAR_FRONTIER_FACILITY and VAR_FRONTIER_BATTLE_MODE.
 struct BattleFrontier
 {
     /*0x64C*/ struct EmeraldBattleTowerRecord towerPlayer;
@@ -386,10 +388,10 @@ struct BattleFrontier
               u8 challengePaused:1;
               u8 disableRecordBattle:1;
               //u8 padding1:4;
-    /*0xCAA*/ u16 selectedPartyMons[MAX_FRONTIER_PARTY_SIZE];
-    /*0xCB2*/ u16 curChallengeBattleNum; // Battle number / room number (Pike) / floor number (Pyramid)
+    /*0xCAA*/ u16 selectedPartyMons[MAX_FRONTIER_PARTY_SIZE]; // Original party slots in battle order, 1-based with 0 for unused.
+    /*0xCB2*/ u16 curChallengeBattleNum; // Stage within the current set: battle, Dome round, Pike room or Pyramid floor.
     /*0xCB4*/ u16 trainerIds[20];
-    /*0xCDC*/ u32 winStreakActiveFlags;
+    /*0xCDC*/ u32 winStreakActiveFlags; // Which facility, format and level-mode streaks can continue into another set.
     /*0xCE0*/ u16 towerWinStreaks[4][FRONTIER_LVL_MODE_COUNT];
     /*0xCF0*/ u16 towerRecordWinStreaks[4][FRONTIER_LVL_MODE_COUNT];
     /*0xD00*/ u16 battledBrainFlags;
@@ -408,7 +410,7 @@ struct BattleFrontier
     /*0xD09*/ u8 domeUnused;
     /*0xD0A*/ u8 domeLvlMode;
     /*0xD0B*/ u8 domeBattleMode;
-    /*0xD0C*/ u16 domeWinStreaks[2][FRONTIER_LVL_MODE_COUNT];
+    /*0xD0C*/ u16 domeWinStreaks[2][FRONTIER_LVL_MODE_COUNT]; // Consecutive championships, counted after the final.
     /*0xD14*/ u16 domeRecordWinStreaks[2][FRONTIER_LVL_MODE_COUNT];
     /*0xD1C*/ u16 domeTotalChampionships[2][FRONTIER_LVL_MODE_COUNT];
     /*0xD24*/ struct BattleDomeTrainer domeTrainers[DOME_TOURNAMENT_TRAINERS_COUNT];
@@ -436,7 +438,7 @@ struct BattleFrontier
     /*0xE18*/ u16 pyramidPrize;
     /*0xE1A*/ u16 pyramidWinStreaks[FRONTIER_LVL_MODE_COUNT];
     /*0xE1E*/ u16 pyramidRecordStreaks[FRONTIER_LVL_MODE_COUNT];
-    /*0xE22*/ u16 pyramidRandoms[4];
+    /*0xE22*/ u16 pyramidRandoms[4]; // Saved seed values used to reconstruct the current floor.
     /*0xE2A*/ u8 pyramidTrainerFlags; // 1 bit for each trainer (MAX_PYRAMID_TRAINERS)
     /*0xE2B*/ //u8 padding3;
     /*0xE2C*/ struct PyramidBag pyramidBag;
@@ -447,7 +449,7 @@ struct BattleFrontier
     /*0xE6E*/ u16 slateportTentPrize;
     /*0xE70*/ struct RentalMon rentalMons[FRONTIER_PARTY_SIZE * 2];
     /*0xEB8*/ u16 battlePoints;
-    /*0xEBA*/ u16 cardBattlePoints;
+    /*0xEBA*/ u16 cardBattlePoints; // Cumulative BP earned for the Trainer Card.
     /*0xEBC*/ u32 battlesCount;
     /*0xEC0*/ u16 domeWinningMoves[DOME_TOURNAMENT_TRAINERS_COUNT];
     /*0xEE0*/ u8 trainerFlags;

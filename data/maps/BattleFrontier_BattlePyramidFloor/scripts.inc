@@ -85,6 +85,8 @@ BattleFrontier_BattlePyramidFloor_EventScript_SetLightRadius::
 	pyramid_updatelight 32, PYRAMID_LIGHT_SET_RADIUS
 	return
 
+@ Count the cleared floor before advancing. On floor seven, the summit script can use
+@ the updated streak to check for Brandon without generating another floor.
 BattlePyramid_WarpToNextFloor::
 	call BattleFrontier_EventScript_IncrementWinStreak
 	frontier_get FRONTIER_DATA_BATTLE_NUM  @ Floor number

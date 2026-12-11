@@ -381,6 +381,8 @@ static void SetOpponentGfxVar(void)
     SetBattleFacilityTrainerGfxId(gTrainerBattleOpponent_A, 0);
 }
 
+// The first three rental records hold the player's team. Store the opponent's set IDs,
+// IVs, personalities and abilities in the second half so the swap screen can rebuild them.
 static void SetRentalsToOpponentParty(void)
 {
     u8 i;
@@ -400,6 +402,8 @@ static void SetRentalsToOpponentParty(void)
     }
 }
 
+// Materialize the saved rental records as battle parties. Factory Open Level uses level 100.
+// The Slateport Battle Tent shares this path with its own level and set table.
 static void SetPlayerAndOpponentParties(void)
 {
     int i, j, k;

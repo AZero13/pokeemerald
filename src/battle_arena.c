@@ -528,6 +528,7 @@ static void ShowJudgmentSprite(u8 x, u8 y, u8 category, u8 battler)
         pointsOpponent = skillPoints[BATTLE_OPPOSITE(battler)];
         break;
     case ARENA_CATEGORY_BODY:
+        // Normalize each battler's HP against its own HP at the start of this matchup.
         pointsPlayer = (gBattleMons[battler].hp * 100) / hpAtStart[battler];
         pointsOpponent = (gBattleMons[BATTLE_OPPOSITE(battler)].hp * 100) / hpAtStart[BATTLE_OPPOSITE(battler)];
         break;

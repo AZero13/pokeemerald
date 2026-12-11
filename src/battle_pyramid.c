@@ -1520,6 +1520,8 @@ static u16 GetUniqueTrainerId(u8 objectEventId)
     return trainerId;
 }
 
+// Rebuild the floor from the saved random values so reloading a suspended run gives the
+// same layout. Each template has an exit marker, but only the chosen exit square keeps it.
 void GenerateBattlePyramidFloorLayout(u16 *backupMapData, bool8 setPlayerPosition)
 {
     int y, x;

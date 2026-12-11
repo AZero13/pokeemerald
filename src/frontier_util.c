@@ -83,6 +83,9 @@ static void ShowLinkContestResultsWindow(void);
 static void CopyFrontierBrainText(bool8 playerWonText);
 
 // const rom data
+// Columns are Silver threshold, Gold threshold, repeat interval and offset added to the saved streak.
+// A +1 offset checks the upcoming battle. Dome checks completed championships before seeding
+// the bracket (4 and 9 put Tucker in the 5th and 10th finals). Pyramid checks after clearing the floor.
 static const u8 sFrontierBrainStreakAppearances[NUM_FRONTIER_FACILITIES][4] =
 {
     [FRONTIER_FACILITY_TOWER]   = {35,  70, 35, 1},
@@ -783,13 +786,15 @@ static const u8 *const *const sFrontierBrainPlayerWonTexts[] =
     sFrontierBrainPlayerWonGoldTexts,
 };
 
-// code
+// Shared script entry point for the frontier_* macros in asm/macros/battle_frontier/frontier_util.inc.
+// VAR_0x8004 selects the operation. Each handler defines any remaining arguments and result variables.
 void CallFrontierUtilFunc(void)
 {
     sFrontierUtilFuncs[gSpecialVar_0x8004]();
 }
 
-// VAR_TEMP_CHALLENGE_STATUS is used to react to the status in OnFrame map scripts
+// On-frame scripts consume VAR_TEMP_CHALLENGE_STATUS. The 0xFF sentinel skips the status
+// branches when there is no pending result or resume. This read also updates the gambler's wager.
 static void GetChallengeStatus(void)
 {
     VarSet(VAR_TEMP_CHALLENGE_STATUS, 0xFF);
@@ -904,6 +909,8 @@ static void SetFrontierTrainers(void)
     gFacilityTrainers = gBattleFrontierTrainers;
 }
 
+// Copy the compact challenge party back to its original slots in the saved party.
+// Keep the unselected party members in place.
 static void SaveSelectedParty(void)
 {
     u8 i;
@@ -1653,6 +1660,8 @@ static void Script_GetFrontierBrainStatus(void)
     gSpecialVar_Result = GetFrontierBrainStatus();
 }
 
+// Symbol flags belong to the facility and apply in both level modes. The active level mode
+// still determines which streak is tested. Pike room scripts use GetPikeQueenFightType instead.
 u8 GetFrontierBrainStatus(void)
 {
     s32 status = FRONTIER_BRAIN_NOT_READY;
@@ -1801,6 +1810,8 @@ void ResetWinStreaks(void)
         gSaveBlock2Ptr->frontier.challengeStatus = CHALLENGE_STATUS_SAVING;
 }
 
+// Return the native unit for the selected facility: battles, championships, rooms or floors.
+// Callers that need completed sets convert the result using the facility's set length.
 u32 GetCurrentFacilityWinStreak(void)
 {
     s32 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
@@ -1883,6 +1894,7 @@ static void GiveBattlePoints(void)
         break;
     }
 
+    // The award table starts at the first clear and reuses its last row for longer streaks.
     if (challengeNum != 0)
         challengeNum--;
     if (challengeNum >= ARRAY_COUNT(sBattlePointAwards))
@@ -2004,6 +2016,9 @@ static void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 lvlMode, u8 monL
     (*count)++;
 }
 
+// This is the lobby's precheck for enough compatible party members. The party menu
+// validates the actual selection. Try each starting slot because two otherwise eligible
+// members can conflict on species or held item.
 // gSpecialVar_Result is the level mode before and after calls to this function
 // gSpecialVar_0x8004 is used to store the return value instead (TRUE if there are insufficient eligible mons)
 // The names of ineligible Pokémon that have been caught are also buffered to print
@@ -2418,6 +2433,8 @@ void ClearRankingHallRecords(void)
     }
 }
 
+// Write the full overworld party and the challenge's resume warp to the save.
+// Restore the active challenge party in memory so the current session can keep using it.
 void SaveGameFrontier(void)
 {
     s32 i;

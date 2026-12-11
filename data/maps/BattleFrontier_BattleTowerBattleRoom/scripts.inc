@@ -125,6 +125,7 @@ BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyWon::
 	special Script_TryGainNewFanFromCounter
 	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobby
 
+@ Save the current set as resumable before returning to the title screen.
 BattleFrontier_BattleTowerBattleRoom_EventScript_PauseChallenge::
 	message BattleFrontier_BattleTowerBattleRoom_Text_SavingPleaseWait
 	waitmessage

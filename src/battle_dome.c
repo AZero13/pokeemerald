@@ -2475,7 +2475,8 @@ static void InitDomeTrainers(void)
         }
     }
 
-    // Add Frontier Brain to the tourney if they should be fought at the end of it
+    // Seed Tucker in the half opposite the player. DecideRoundWinners advances him through
+    // simulated matches so the player can face him only in the final.
     if (GetFrontierBrainStatus() != FRONTIER_BRAIN_NOT_READY)
     {
         for (i = 0; i < DOME_TOURNAMENT_TRAINERS_COUNT; i++)

@@ -84,6 +84,8 @@ BattleFrontier_BattlePikeThreePathRoom_EventScript_RightRoomWarp::
 	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp
 	end
 
+@ Advance both room counters before resolving the door. The junction has already
+@ checked one room ahead, so Lucy's room can now check the updated streak directly.
 BattleFrontier_BattlePikeThreePathRoom_EventScript_RoomWarp::
 	pike_get PIKE_DATA_WIN_STREAK
 	addvar VAR_RESULT, 1

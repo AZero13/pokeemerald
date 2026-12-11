@@ -81,6 +81,8 @@ void CallBattlePalaceFunction(void)
     sBattlePalaceFunctions[gSpecialVar_0x8004]();
 }
 
+// The lobby and battle room scripts run the seven-battle set. During combat, the player
+// and opponent controllers both use ChooseMoveAndTargetInBattlePalace to select moves.
 static void InitPalaceChallenge(void)
 {
     u32 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
